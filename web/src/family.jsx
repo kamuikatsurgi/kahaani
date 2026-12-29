@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import QRCode from "qrcode";
-import { api, clock, Confirm, CopyButton, day, ErrorNote, go, Icon, langName, LangSelect, Link, Player, Postmark, useAction, useLoad, usePoll, VoiceSelect, whatsapp } from "./lib.jsx";
+import { FilePick, api, clock, Confirm, CopyButton, day, ErrorNote, go, Icon, langName, LangSelect, Link, Player, Postmark, useAction, useLoad, usePoll, VoiceSelect, whatsapp } from "./lib.jsx";
 import { useRecorder } from "./recorder.js";
 import { inviteMessage } from "./elder.jsx";
 
@@ -111,7 +111,8 @@ export function VoiceNote({ path, label, onSent }) {
     <button className="btn main" disabled={a.busy} onClick={() => a.run(async () => { await api(`${path}${path.includes("?") ? "&" : "?"}key=${r.clip.key}`, { method: "POST", raw: r.clip.blob }); r.reset(); onSent(); })}>{a.busy ? "Sending…" : "Send"}</button><button className="btn quiet" disabled={a.busy} onClick={r.start}>Record again</button></div><ErrorNote>{a.error}</ErrorNote></div>;
   const on = r.state === "recording";
   return <div className="voicenote"><button className={`btn rec ${on ? "on" : ""}`} disabled={r.state === "starting" || r.state === "preparing"} onClick={on ? r.stop : r.start}><Icon name={on ? "stop" : "mic"} size={20} />{on ? `Stop (${clock(r.seconds)})` : r.state === "preparing" ? "Preparing…" : label}</button>
-    {r.state === "blocked" && <ErrorNote>The microphone is off for this site. Allow it in your browser's settings, then try again.</ErrorNote>}{r.state === "silent" && <ErrorNote>We couldn't hear anything. Check the microphone and try again.</ErrorNote>}{r.state === "broken" && <ErrorNote>That recording didn't work. Try again.</ErrorNote>}</div>;
+    {r.state === "blocked" && <ErrorNote>The microphone is off for this site. Allow it in your browser's settings, then try again.</ErrorNote>}{r.state === "silent" && <ErrorNote>We couldn't hear anything. Check the microphone and try again.</ErrorNote>}{r.state === "broken" && <ErrorNote>That recording didn't work. Try again.</ErrorNote>}{r.state === "unreadable" && <ErrorNote>We couldn't read that file. Try an MP3, M4A or WAV file.</ErrorNote>}{r.state === "long" && <ErrorNote>Recordings can be up to 10 minutes long.</ErrorNote>}
+    {!on && r.state !== "starting" && r.state !== "preparing" && <FilePick onFile={r.load}>Upload an audio file</FilePick>}</div>;
 }
 
 // ---------- one story ----------

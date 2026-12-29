@@ -328,7 +328,7 @@ export function createApp({ db, ai, media, pipeline, demo, push, config = {} }) 
     const m = { id: newId(), family_id: me.family_id, name: text(req.body.name, 60, "Their name"), lang: req.body.lang, role: "elder", gender: req.body.gender === "male" ? "male" : "female", token: newToken(), created: now() };
     db.insert("members", m);
     // The first question. If Sarvam is down, the link still works without one.
-    try { await pipeline.addQuestion({ elder: m, text: await ai.translateQuestion(WELCOME, m.lang, m.name), original: WELCOME, source: "welcome" }); } catch (e) { console.error("Welcome question failed:", e.statusCode ?? "", e.message?.slice(0, 200)); }
+    try { await pipeline.addQuestion({ elder: m, text: await ai.translateQuestion(WELCOME, m.lang), original: WELCOME, source: "welcome" }); } catch (e) { console.error("Welcome question failed:", e.statusCode ?? "", e.message?.slice(0, 200)); }
     pipeline.sweep(me.family_id);
     return { id: m.id, link: `/e/${m.token}` };
   });
@@ -384,7 +384,7 @@ export function createApp({ db, ai, media, pipeline, demo, push, config = {} }) 
     const e = db.get("SELECT * FROM members WHERE id=? AND family_id=? AND role='elder'", req.body.elderId ?? "", me.family_id);
     need(e, 404, "Choose who to ask.");
     askLimit(me);
-    return { id: await sarvam(async () => pipeline.addQuestion({ elder: e, text: await ai.translateQuestion(q, e.lang, e.name), original: q, source: "family", askedBy: me.id })) };
+    return { id: await sarvam(async () => pipeline.addQuestion({ elder: e, text: await ai.translateQuestion(q, e.lang), original: q, source: "family", askedBy: me.id })) };
   });
   on("delete", "/families/:family/questions/:question", (req) => {
     const me = member(req), q = db.get("SELECT audio FROM questions WHERE id=? AND family_id=?", req.params.question, me.family_id);
@@ -645,7 +645,7 @@ export function createApp({ db, ai, media, pipeline, demo, push, config = {} }) 
       const next = WEEKLY.find((w) => !asked.has(w));
       if (!next) continue;
       try {
-        await pipeline.addQuestion({ elder: e, text: await ai.translateQuestion(next, e.lang, e.name), original: next, source: "weekly" });
+        await pipeline.addQuestion({ elder: e, text: await ai.translateQuestion(next, e.lang), original: next, source: "weekly" });
         push.family(e.family_id, null, { title: `A new question for ${e.name}`, body: next, url: `/f/${e.family_id}` });
       } catch (err) { console.error("Weekly question failed:", err.statusCode ?? "", err.message?.slice(0, 200)); }
     }

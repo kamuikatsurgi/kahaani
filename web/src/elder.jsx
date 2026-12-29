@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import strings from "./elder-strings.json";
-import { api, clock, Icon, LANGS, Player, Postmark, useLoad, usePoll } from "./lib.jsx";
+import { api, clock, FilePick, Icon, LANGS, Player, Postmark, useLoad, usePoll } from "./lib.jsx";
 import { useRecorder, keep, kept, forget } from "./recorder.js";
 
 const words = (lang) => { const s = strings[lang] ?? strings["en-IN"]; return (k, v = {}) => s[k].replace(/\{(\w+)\}/g, (_, x) => v[x] ?? ""); };
@@ -52,7 +52,8 @@ function Record({ t, target, onSent, children, startLabel }) {
       <button className={`record ${on ? "on" : ""}`} style={{ "--level": r.level }} disabled={r.state === "starting" || r.state === "preparing"} onClick={on ? r.stop : r.start} aria-label={on ? t("stop") : startLabel ?? t("record")}><Icon name={on ? "stop" : "mic"} size={84} /></button>
       {on && <p className="rec-time" role="timer">{clock(r.seconds)}</p>}
       <p className="elder-label" role="status">{on ? `${t("recording")}. ${t("stop")}.` : r.state === "preparing" ? t("working") : startLabel ?? t("record")}</p>
-      {["blocked", "broken", "silent"].includes(r.state) && <p className="elder-why" role="alert">{t({ blocked: "micBlocked", broken: "tryAgain", silent: "silent" }[r.state])}</p>}
+      {["blocked", "broken", "silent", "unreadable", "long"].includes(r.state) && <p className="elder-why" role="alert">{t({ blocked: "micBlocked", silent: "silent" }[r.state] ?? "tryAgain")}</p>}
+      {!on && r.state !== "starting" && r.state !== "preparing" && <FilePick className="elder-link" onFile={r.load}>{t("uploadFile")}</FilePick>}
       {why && r.state === "idle" && <p className="elder-why" role="alert" lang="en">{why}</p>}
     </div>
   </>;

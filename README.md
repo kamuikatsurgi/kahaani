@@ -62,6 +62,7 @@ The sample stories were made with Sarvam in advance. The people are invented and
 - One thing on screen at a time, in their own language, with large text and buttons.
 - Questions and replies are read aloud, so reading is optional.
 - They can listen back, record again, or delete their own stories.
+- An existing recording, such as a saved voice message, can be uploaded instead. Voice consent can only be recorded live in the app.
 - A recording is saved on the phone when it stops. If sending fails, it is offered again and is sent automatically when the connection returns.
 
 **For the family**

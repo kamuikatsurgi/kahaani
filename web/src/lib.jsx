@@ -117,6 +117,9 @@ export function Player({ src, seconds, label, onHeard, big, autoPlay }) {
   </div>;
 }
 
+// A file picker that looks like a link and works from the keyboard.
+export const FilePick = ({ onFile, children, className = "textlink" }) => <label className={`filepick ${className}`}>{children}<input type="file" accept="audio/*,.m4a,.mp3,.wav,.ogg,.opus,.aac" onChange={(e) => { onFile(e.target.files[0]); e.target.value = ""; }} /></label>;
+
 export async function copy(text) { try { await navigator.clipboard.writeText(text); return true; } catch { return false; } }
 export const whatsapp = (text) => `https://wa.me/?text=${encodeURIComponent(text)}`;
 export function CopyButton({ text, children = "Copy link" }) {

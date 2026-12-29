@@ -4,8 +4,12 @@ import { LANGUAGES } from "./languages.js";
 import { splitWav, splitText, joinWavs, firstSeconds } from "./audio.js";
 
 const SCRIPT = { "hi-IN": "Devanagari", "mr-IN": "Devanagari", "en-IN": "Latin", "bn-IN": "Bengali", "gu-IN": "Gujarati", "kn-IN": "Kannada", "ml-IN": "Malayalam", "od-IN": "Oriya", "pa-IN": "Gurmukhi", "ta-IN": "Tamil", "te-IN": "Telugu" };
-// True when most letters are in the script the language is written in.
+const INDIC = [...new Set(Object.values(SCRIPT))].filter((s) => s !== "Latin");
+// True when most letters are in the script the language is written in, and none come from
+// another Indian script. The model sometimes mixes them inside one word, which looks broken.
 export function inScript(text, language) {
+  const strays = INDIC.filter((s) => s !== SCRIPT[language]).map((s) => `\\p{Script=${s}}`).join("");
+  if (new RegExp(`[${strays}]`, "u").test(text)) return false;
   const letters = text.match(/\p{L}/gu) ?? [];
   const right = letters.filter((c) => new RegExp(`\\p{Script=${SCRIPT[language]}}`, "u").test(c));
   return letters.length > 0 && right.length / letters.length > 0.6;
@@ -148,9 +152,9 @@ notes: only words kept from the original that a reader of ${L} may not know, eac
       return merge(done);
     },
 
-    translateQuestion: async (question, to, elder = "") => (await ask("question",
-      `Translate the user's question into simple, warm, spoken ${lang(to)} in its native script. It will be read aloud to an elder in the family${elder && `, called ${elder}`}, so use the respectful form of address. Keep family titles such as Nana, Nani, Dada, Dadi, Thatha and Paati as they are, only spelled in the ${lang(to)} script: Nana is a grandfather. Output only the question itself. If it is already in ${lang(to)}, only fix the form of address.`,
-      question, '{"question": "..."}', (q) => (filled(q.question) && inScript(q.question, to) ? null : `question must be in ${lang(to)} script.`))).question,
+    translateQuestion: async (question, to) => (await ask("question",
+      `Translate the user's question into simple, warm, spoken ${lang(to)} in its native script. It will be read aloud to an elder in the family, so use the respectful form of address. Do not add a name, a greeting or anything else that is not in the question. A relative mentioned in it is someone else, not the person listening. Keep family titles such as Nana, Nani, Dada, Dadi, Thatha and Paati as they are, only spelled in the ${lang(to)} script: Nana is a grandfather. Output only the question itself. If it is already in ${lang(to)}, only fix the form of address.`,
+      question, '{"question": "..."}', (q) => (filled(q.question) && inScript(q.question, to) && (to === "en-IN" || !/[A-Za-z]/.test(q.question)) ? null : `Write every word of question in ${lang(to)} script, including names and family titles.`))).question,
 
     answer: (question, stories, language) => ask("answer",
       `You answer questions about a family's recorded stories. The user message holds the stories as JSON, then a question.

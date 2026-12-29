@@ -40,7 +40,7 @@ export const newKey = () => Array.from(crypto.getRandomValues(new Uint8Array(12)
 export const forget = (key) => store("readwrite", (s) => s.delete(key)).catch(() => {});
 
 export function useRecorder() {
-  const [state, setState] = useState("idle"); // idle, starting, recording, preparing, ready, silent, blocked, broken
+  const [state, setState] = useState("idle"); // idle, starting, recording, preparing, ready, silent, blocked, broken, unreadable, long
   const [seconds, setSeconds] = useState(0), [level, setLevel] = useState(0), [clip, setClip] = useState(null);
   const live = useRef(null), url = useRef(null);
   const release = () => {
@@ -88,6 +88,17 @@ export function useRecorder() {
     } catch { stream.getTracks().forEach((t) => t.stop()); live.current = null; setState("broken"); }
   }
   function stop() { const r = live.current?.rec; if (r && r.state !== "inactive") r.stop(); }
+  // An existing recording, such as a voice message, goes through the same checks.
+  async function load(file) {
+    if (!file || live.current) return;
+    document.querySelectorAll("audio").forEach((a) => a.pause());
+    setFile(null); setState("preparing");
+    try {
+      const wav = await toWav(file), length = wav ? (wav.size - 44) / 32000 : 0;
+      if (length > MAX) return setState("long");
+      setSeconds(length); setFile(wav); setState(wav ? "ready" : "silent");
+    } catch { setState("unreadable"); }
+  }
   function reset() { setFile(null); setSeconds(0); setState("idle"); }
-  return { state, seconds, level, clip, start, stop, reset };
+  return { state, seconds, level, clip, start, stop, load, reset };
 }
