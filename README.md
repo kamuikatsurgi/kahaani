@@ -6,6 +6,12 @@
 
 Built for the Sarvam Year-End Hackathon. Main track: **Call Family More**.
 
+## Watch the demo
+
+[![Demo video: Nani hears Asha's reply in Gujarati. Click to watch on YouTube](docs/demo-poster.png)](https://youtu.be/t_NAHw1tMgc)
+
+**[Watch the two-minute demo on YouTube](https://youtu.be/t_NAHw1tMgc).** It shows the real app making live Sarvam calls, between English and Gujarati. The family is made up, all voices are computer-generated, and waiting time is cut.
+
 | | |
 |---|---|
 | **What it is** | A complete web app: accounts, families, elder links, voice stories, translated replies, a searchable archive and a printable book |

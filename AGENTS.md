@@ -93,7 +93,7 @@ Single runs on 2026-12-29 with computer-generated speech. No recordings or logs 
 |---|---|
 | Browser loop in Chrome: consent, 15 s Hindi story, Ask, English reply, elder's view | Completed. Story ready 17 s after sending, reply 6 s |
 | 139 s Hindi recording | Transcribed in about 5 s, word match 0.97 |
-| Demo video: question, story, reply, Ask and book, between English and Gujarati | Filmed from the running app. Story ready 6 s after sending. The background check finished on the story and the reply. Waiting time is cut, and the family and voices are artificial |
+| [Demo video](https://youtu.be/t_NAHw1tMgc): question, story, reply, Ask and book, between English and Gujarati | Filmed from the running app. Story ready 6 s after sending. The background check finished on the story and the reply. Waiting time is cut, and the family and voices are artificial |
 | Language detection on a page set to Hindi | English, Tamil and Hindi each correct, one clip each |
 | `checkStory` on a draft with four planted errors | All four corrected, 49 s |
 | Docker image | Health check, sample family, non-root user and restart with the same disk all worked |
