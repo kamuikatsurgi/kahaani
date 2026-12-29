@@ -1,6 +1,6 @@
 // Every call to Sarvam lives here, so the rest of the app can be tested without it.
 import { SarvamAIClient } from "sarvamai";
-import { LANGUAGES } from "./languages.js";
+import { LANGUAGES, titles } from "./languages.js";
 import { splitWav, splitText, joinWavs, firstSeconds } from "./audio.js";
 
 const SCRIPT = { "hi-IN": "Devanagari", "mr-IN": "Devanagari", "en-IN": "Latin", "bn-IN": "Bengali", "gu-IN": "Gujarati", "kn-IN": "Kannada", "ml-IN": "Malayalam", "od-IN": "Oriya", "pa-IN": "Gurmukhi", "ta-IN": "Tamil", "te-IN": "Telugu" };
@@ -69,8 +69,8 @@ export function createSarvam(apiKey) {
 - Begin with the first thing the speaker says. Never introduce the speaker or say who is telling the story.
 - Before writing each sentence, work out who did what to whom, and keep it the same.
 - Many Indian languages use plural forms to show respect for ONE person. In a language like English, write he or she, not they. In Indian languages, use the respectful form for elders such as parents and grandparents.
-- The speaker is a ${gender === "male" ? "man" : "woman"}: use matching verb and adjective forms for the speaker.
-- Translate ordinary words fully (mother, mango, courtyard, brothers and sisters, wedding). Keep the original word only when ${L} has no real equivalent, such as charpai, sehra, or a dish, song or festival by name, spelled in the script of ${L}. Keep family titles used as names (Nana, Nani, Dada, Dadi, Thatha, Paati), spelled in the script of ${L}: never swap one for another.
+- The speaker is a ${gender === "male" ? "man" : "woman"}: use matching verb and adjective forms only where the speaker is the subject. A verb that agrees with another noun keeps that noun's gender, as in Hindi "मुझे विश्वास नहीं होता" or Gujarati "મને વિશ્વાસ નથી આવતો", whoever is speaking.
+- Translate ordinary words fully (mother, mango, courtyard, brothers and sisters, wedding). Keep the original word only when ${L} has no real equivalent, such as charpai, sehra, or a dish, song or festival by name, spelled in the script of ${L}. Keep these family titles, never swap or explain them, and spell them exactly like this: ${titles(from, to)}. So "your Nana" stays "your Nana", not "your grandfather".
 - Short paragraphs separated by a blank line.`;
       const valid = (t) => (!filled(t.title) || !inScript(t.title, to) ? `title must be a real title in ${L}.` : !filled(t.text) || !inScript(t.text, to) ? `text must be the full story in ${L}.` : t.text.length < transcript.length * 0.35 ? "text leaves out part of the story." : !Array.isArray(t.notes) ? "notes must be a list." : null);
       const shape = '{"title": "...", "text": "...", "notes": [{"word": "...", "meaning": "..."}]}';
@@ -153,7 +153,7 @@ notes: only words kept from the original that a reader of ${L} may not know, eac
     },
 
     translateQuestion: async (question, to) => (await ask("question",
-      `Translate the user's question into simple, warm, spoken ${lang(to)} in its native script. It will be read aloud to an elder in the family, so use the respectful form of address. Do not add a name, a greeting or anything else that is not in the question. A relative mentioned in it is someone else, not the person listening. Keep family titles such as Nana, Nani, Dada, Dadi, Thatha and Paati as they are, only spelled in the ${lang(to)} script: Nana is a grandfather. Output only the question itself. If it is already in ${lang(to)}, only fix the form of address.`,
+      `Translate the user's question into simple, warm, spoken ${lang(to)} in its native script. It will be read aloud to an elder in the family, so use the respectful form of address. Do not add a name, a greeting or anything else that is not in the question. A relative mentioned in it is someone else, not the person listening. Keep these family titles, spelled exactly like this: ${titles("en-IN", to)}. Nana is a grandfather. Output only the question itself. If it is already in ${lang(to)}, only fix the form of address.`,
       question, '{"question": "..."}', (q) => (filled(q.question) && inScript(q.question, to) && (to === "en-IN" || !/[A-Za-z]/.test(q.question)) ? null : `Write every word of question in ${lang(to)} script, including names and family titles.`))).question,
 
     answer: (question, stories, language) => ask("answer",

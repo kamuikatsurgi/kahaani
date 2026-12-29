@@ -43,7 +43,7 @@ You need Node 24 or later. These steps make **no Sarvam calls and need no key**.
 ```sh
 git clone https://github.com/kamuikatsurgi/kahaani && cd kahaani
 npm ci
-npm test                              # 30 tests, with Sarvam replaced by a fake
+npm test                              # 31 tests, with Sarvam replaced by a fake
 npm run build
 SARVAM_API_KEY=unused npm start       # http://localhost:3000
 ```
@@ -98,7 +98,7 @@ Some choices that shaped the result:
 - **Cloned speech is checked by listening to it.** Each clip is transcribed by Saaras and compared with its script. Below an 85% word match it is tried once more, then replaced with a standard Bulbul voice.
 - **Replies are validated in code.** Wrong script, empty fields, missing text and malformed JSON are rejected, and the retry tells the model what was wrong.
 - **JSON is requested in the prompt, not with `response_format`.** In our tests, a strict JSON schema made `sarvam-105b` skip reasoning and return blank or untranslated text.
-- **Prompts carry family knowledge.** Respectful plurals for one person become "he" or "she" in English. Nana is never swapped for Dada. A teller's "your Nana" is the teller's husband.
+- **Prompts carry family knowledge.** Respectful plurals for one person become "he" or "she" in English. The prompts give the exact spelling of titles such as Nana and Dada in each language, because the model sometimes swapped or misspelt them. A teller's "your Nana" is the teller's husband.
 
 ## Architecture
 
@@ -186,7 +186,7 @@ These are single runs on 29 December 2026 against live Sarvam, using computer-ge
 | Transcribing a 139-second Hindi recording | About 5 seconds, 97% word match |
 | Spoken-language detection with the page set to Hindi | Correct for English, Tamil and Hindi, one clip each |
 | Translation check, given a draft with a wrong year, wrong relative, wrong pronoun and missing sentence | All four fixed, in 49 seconds |
-| Automated tests | 30 of 30 pass |
+| Automated tests | 31 of 31 pass |
 
 The background check also earns its place on ordinary drafts. On a 2,117-character Hindi text, the quick translation took 1.4 seconds and the check another 50. It kept 99% of the words and fixed real mistakes:
 

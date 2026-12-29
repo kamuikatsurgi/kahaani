@@ -16,7 +16,7 @@ Everything here is a claim you can check. Where something is unproven, it says s
 
 ```sh
 npm ci
-npm test                                         # expect: 30 pass, 0 fail
+npm test                                         # expect: 31 pass, 0 fail
 npm run build                                    # writes dist/
 SARVAM_API_KEY=unused PORT=3000 npm start        # stays running; use another shell below
 ```
@@ -53,6 +53,7 @@ npm start         # then record from a browser on localhost
 | Model replies are validated and retried with the reason | `ask` in `server/sarvam.js` | "script check" covers the script test. The retry itself has only been run live |
 | A quick translation is followed by a careful check | `translateStory`, `checkStory`; `check` in `server/pipeline.js` | "the careful check fixes wrong words with new audio, leaves good ones, and never overrides the family" |
 | Cloned clips are transcribed and compared | `voice` in `server/pipeline.js`, `wordMatch` in `server/audio.js` | "a cloned clip with wrong words falls back to a standard voice", "word match catches invented words" |
+| Family titles have one spelling per language | `titles` in `server/languages.js`, used by the prompts in `server/sarvam.js` | "family titles have one spelling in every language's own script" |
 | Archive answers cite only real stories from that family | `/ask` in `server/app.js` | "search, ask, share, book and photos" |
 
 ### Reliability
@@ -92,6 +93,7 @@ Single runs on 2026-12-29 with computer-generated speech. No recordings or logs 
 |---|---|
 | Browser loop in Chrome: consent, 15 s Hindi story, Ask, English reply, elder's view | Completed. Story ready 17 s after sending, reply 6 s |
 | 139 s Hindi recording | Transcribed in about 5 s, word match 0.97 |
+| Demo video: question, story, reply, Ask and book, between English and Gujarati | Filmed from the running app. Story ready 6 s after sending. The background check finished on the story and the reply. Waiting time is cut, and the family and voices are artificial |
 | Language detection on a page set to Hindi | English, Tamil and Hindi each correct, one clip each |
 | `checkStory` on a draft with four planted errors | All four corrected, 49 s |
 | Docker image | Health check, sample family, non-root user and restart with the same disk all worked |
@@ -109,7 +111,6 @@ On a 2,117-character Hindi text, `translateStory` took 1.4 s and `checkStory` an
 - Real iPhone and Android devices, and real elders' voices.
 - Push notifications on a real device, Google sign-in, `scripts/reset-password.js`, and `render.yaml` on Render itself.
 - Recordings longer than about 2 minutes. The limit is 10.
-- The background check finishing inside the running app with live Sarvam. It was tested live on its own, and in the app with the fake.
 - Elder-screen text in nine languages, which was machine-translated. English and Hindi were not.
 - Automated browser tests, email password reset, ordinary phone calls, and running more than one instance.
 
