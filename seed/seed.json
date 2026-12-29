@@ -1,0 +1,285 @@
+{
+ "family": "Sample family",
+ "members": [
+  {
+   "key": "nani",
+   "name": "Nani",
+   "lang": "hi-IN",
+   "role": "elder",
+   "gender": "female"
+  },
+  {
+   "key": "thatha",
+   "name": "Thatha",
+   "lang": "ta-IN",
+   "role": "elder",
+   "gender": "male"
+  },
+  {
+   "key": "you",
+   "name": "You",
+   "lang": "en-IN",
+   "role": "owner",
+   "gender": "female",
+   "you": true
+  }
+ ],
+ "questions": [
+  {
+   "key": "q-s1",
+   "elder": "nani",
+   "source": "family",
+   "original": "What was summer like when you were small?",
+   "text": "जब आप छोटे थे, तब गर्मियाँ कैसी लगती थीं?",
+   "answered": true,
+   "daysAgo": 24
+  },
+  {
+   "key": "q-s4",
+   "elder": "thatha",
+   "source": "family",
+   "original": "What was your first salary spent on?",
+   "text": "உங்கள் முதல் சம்பளம் எதற்கெல்லாம் செலவானது?",
+   "answered": true,
+   "daysAgo": 4
+  },
+  {
+   "key": "q-s2",
+   "elder": "thatha",
+   "source": "family",
+   "original": "How did you get to school?",
+   "text": "பள்ளிக்கு எப்படி சென்றீர்கள்?",
+   "answered": true,
+   "daysAgo": 17
+  },
+  {
+   "key": "q-s3",
+   "elder": "nani",
+   "source": "family",
+   "original": "What do you remember about your wedding day?",
+   "text": "आपको अपनी शादी के दिन के बारे में क्या-क्या याद है?",
+   "answered": true,
+   "daysAgo": 10
+  },
+  {
+   "key": "next-nani",
+   "elder": "nani",
+   "source": "follow-up",
+   "text": "नाना जी ने ट्रैक्टर से उतरकर सबसे पहले क्या किया?",
+   "original": "What did Nana do first when he got down from the tractor?",
+   "audio": "next-nani.m4a",
+   "daysAgo": 1
+  },
+  {
+   "key": "next-thatha",
+   "elder": "thatha",
+   "source": "follow-up",
+   "text": "அந்தப் பட்டுப் புடவையை உங்கள் அம்மா வாழ்நாள் முழுவதும் ஒவ்வொரு பொங்கலிலும் கட்டியதைப் பற்றி, அவர் உங்களிடம் ஏதாவது சொன்னாரா?",
+   "original": "Did your mother ever tell you anything about wearing that silk saree every Pongal throughout her life?",
+   "audio": "next-thatha.m4a",
+   "daysAgo": 1
+  }
+ ],
+ "stories": [
+  {
+   "key": "s1",
+   "member": "nani",
+   "daysAgo": 24,
+   "question": "q-s1",
+   "lang": "hi-IN",
+   "audio": "s1-hi-IN.m4a",
+   "seconds": 19.917868480725623,
+   "transcript": "जब मैं छोटी थी, हमारे आँगन में एक बड़ा आम का पेड़ था। गर्मियों में हम सब भाई-बहन उसके नीचे चारपाई डालकर सोते थे। एक रात मेरे भाई रमेश ने चुपके से सारे आम तोड़ लिए। सुबह माँ ने उसे खूब डाँटा, और फिर उन्हीं कच्चे आमों का अचार बना दिया। वैसा अचार मैंने फिर कभी नहीं खाया।",
+   "title": "माँ का कच्चे आम का अचार",
+   "people": [
+    "Mother",
+    "Ramesh"
+   ],
+   "places": [],
+   "year": "",
+   "renditions": [
+    {
+     "lang": "en-IN",
+     "title": "The Mango Tree",
+     "text": "When I was little, there was a big mango tree in our courtyard.\n\nIn the summers, all of us brothers and sisters used to sleep under it, putting down a charpai.\n\nOne night my brother Ramesh secretly picked all the mangoes.\n\nIn the morning, Mother scolded him a lot, and then made pickle from those same raw mangoes.\n\nI never ate that kind of pickle again.",
+     "notes": [],
+     "audio": "s1-en-IN.m4a",
+     "voice": "standard"
+    },
+    {
+     "lang": "ta-IN",
+     "title": "முற்றத்து மாமரமும் ஊறுகாயும்",
+     "text": "நான் சிறியவளாக இருந்தபோது, எங்கள் முற்றத்தில் ஒரு பெரிய மாமரம் இருந்தது.\n\nகோடைகாலத்தில் நாங்கள் அனைவரும் அண்ணன் தங்கைகளாக அதன் கீழே சர்ப்பையை போட்டுக்கொண்டு தூங்கினோம்.\n\nஒரு இரவு என் சகோதரன் ரமேஷ் ரகசியமாக அனைத்து மாக்களையும் பறித்துவிட்டான்.\n\nகாலையில் என் அம்மா அவனை மிகவும் திட்டினார்கள், பிறகு அதே பச்சை மாக்களின் ஊறுகாயைச் செய்தார்கள்.\n\nஅப்படிப்பட்ட ஊறுகாயை நான் மீண்டும் ஒருபோதும் சாப்பிடவில்லை.",
+     "notes": [
+      {
+       "word": "சிறியவளாக",
+       "meaning": "young"
+      },
+      {
+       "word": "சர்ப்பை",
+       "meaning": "charpai"
+      },
+      {
+       "word": "சகோதரன்",
+       "meaning": "brother"
+      },
+      {
+       "word": "அம்மா",
+       "meaning": "mother"
+      }
+     ],
+     "audio": "s1-ta-IN.m4a",
+     "voice": "standard"
+    }
+   ]
+  },
+  {
+   "key": "s2",
+   "member": "thatha",
+   "daysAgo": 17,
+   "question": "q-s2",
+   "lang": "ta-IN",
+   "audio": "s2-ta-IN.m4a",
+   "seconds": 21.905215419501133,
+   "transcript": "கும்பகோணத்தில் எங்கள் பள்ளி ஆற்றுக்கு அக்கரையில் இருந்தது. மழைக்காலத்தில் படகோட்டி முருகன் எங்களைப் போன்ற குழந்தைகளிடம் காசு வாங்க மாட்டார். அதற்குப் பதிலாக, ஒவ்வொருவரும் அவருக்கு ஒரு எழுத்தைச் சொல்லிக் கொடுக்க வேண்டும் என்பார். நான் ஐந்தாம் வகுப்பை முடிப்பதற்குள், முருகன் படகில் இருந்த எல்லோருக்கும் செய்தித்தாளைச் சத்தமாக வாசித்துக் காட்டினார்.",
+   "title": "கும்பகோணப் படகோட்டி முருகனின் கதை",
+   "people": [
+    "Murugan"
+   ],
+   "places": [
+    "Kumbakonam"
+   ],
+   "year": "",
+   "renditions": [
+    {
+     "lang": "en-IN",
+     "title": "The Boatman's Newspaper",
+     "text": "In Kumbakonam, our school was on the other bank of the river.\n\nDuring the rainy season, the boatman Murugan would not take money from children like us. Instead, he would say that each person must teach him one letter.\n\nBefore I finished fifth class, Murugan read the newspaper aloud to everyone in the boat.",
+     "notes": [],
+     "audio": "s2-en-IN.m4a",
+     "voice": "standard"
+    },
+    {
+     "lang": "hi-IN",
+     "title": "कुंभकोणम में नदी के पार हमारा स्कूल",
+     "text": "कुंभकोणम में हमारा स्कूल नदी के दूसरी तरफ था।\n\nबरसात के मौसम में नाव चलाने वाले मुरगन हम जैसे बच्चों से पैसे नहीं लेते थे। इसके बजाय, हर व्यक्ति को उन्हें एक अक्षर सिखाना पड़ता था, ऐसा वह कहते थे।\n\nमैंने पाँचवीं कक्षा पूरी करने से पहले ही, मुरगन ने नाव में मौजूद सभी लोगों को अखबार जोर से पढ़कर सुनाया।",
+     "notes": [],
+     "audio": "s2-hi-IN.m4a",
+     "voice": "standard"
+    }
+   ]
+  },
+  {
+   "key": "s3",
+   "member": "nani",
+   "daysAgo": 10,
+   "question": "q-s3",
+   "lang": "hi-IN",
+   "audio": "s3-hi-IN.m4a",
+   "seconds": 19.189024943310656,
+   "transcript": "मेरी शादी 1968 में लखनऊ में हुई थी। उस दिन इतनी तेज़ बारिश हुई कि बारात तीन घंटे देर से पहुँची। तुम्हारे नाना ट्रैक्टर पर बैठकर आए, सेहरा पूरा भीगा हुआ था। सब घबरा रहे थे, पर मैं उन्हें देखकर हँसती ही रह गई। बस, उसी पल मेरा सारा डर निकल गया।",
+   "title": "लखनऊ में बारिश वाली शादी",
+   "people": [
+    "Nana"
+   ],
+   "places": [
+    "Lucknow"
+   ],
+   "year": "1968",
+   "renditions": [
+    {
+     "lang": "en-IN",
+     "title": "The Soaked Sehra",
+     "text": "My wedding took place in 1968 in Lucknow.\n\nThat day it rained so heavily that the wedding procession arrived three hours late.\n\nYour Nana came riding on a tractor; the sehra was completely soaked.\n\nEveryone was getting worried, but I just kept laughing when I saw him.\n\nThat was it—at that very moment, all my fear vanished.",
+     "notes": [],
+     "audio": "s3-en-IN.m4a",
+     "voice": "standard"
+    },
+    {
+     "lang": "ta-IN",
+     "title": "மழையில் தாமதமான திருமணம்",
+     "text": "என் திருமணம் 1968-இல் லக்னோவில் நடந்தது.\n\nஅந்த நாளில் மிகக் கடுமையான மழை பெய்ததால் திருமண ஊர்வலம் மூன்று மணி நேரம் தாமதமாக வந்தது.\n\nஉன் நாணா டிராக்டரில் உட்கார்ந்து வந்தார்கள், சேஹ்ரா முழுதும் நனைந்திருந்தது.\n\nஎல்லோரும் பதற்றமாக இருந்தார்கள், ஆனால் அவர்களைப் பார்த்தவுடன் நான் சிரித்துக்கொண்டே இருந்தேன்.\n\nஅவ்வளவுதான், அதே கணத்தில் என் பயம் முழுவதும் போய்விட்டது.",
+     "notes": [
+      {
+       "word": "சேஹ்ரா",
+       "meaning": "மணமகன் முகத்தில் கட்டப்படும் திரைச்சீலை"
+      }
+     ],
+     "audio": "s3-ta-IN.m4a",
+     "voice": "standard"
+    }
+   ]
+  },
+  {
+   "key": "s4",
+   "member": "thatha",
+   "daysAgo": 4,
+   "question": "q-s4",
+   "lang": "ta-IN",
+   "audio": "s4-ta-IN.m4a",
+   "seconds": 20.742131519274377,
+   "transcript": "என் முதல் சம்பளம் தொண்ணூறு ரூபாய், திருச்சி ரயில்வே அலுவலகத்தில். என் அம்மாவுக்கு ஒரு பட்டுப் புடவை வாங்கி, இரவு ரயிலில் வழி முழுக்க மடியில் வைத்துக்கொண்டு வீட்டுக்கு எடுத்து வந்தேன். பணத்தை வீணாக்கியதற்கு அவர் என்னைத் திட்டினார். ஆனால் வாழ்நாள் முடியும் வரை ஒவ்வொரு பொங்கலுக்கும் அந்தப் புடவையைத்தான் கட்டினார்.",
+   "title": "முதல் சம்பளமும் பட்டுப் புடவையும்",
+   "people": [
+    "Mother"
+   ],
+   "places": [
+    "Trichy"
+   ],
+   "year": "",
+   "renditions": [
+    {
+     "lang": "en-IN",
+     "title": "My First Salary",
+     "text": "My first salary was ninety rupees, at the Trichy railway office.\n\nI bought a silk saree for my mother, and on the night train I kept it on my lap all the way and brought it home.\n\nShe scolded me for wasting the money.\n\nBut until the end of her life, she wore that same saree for every Pongal.",
+     "notes": [],
+     "audio": "s4-en-IN.m4a",
+     "voice": "standard"
+    },
+    {
+     "lang": "hi-IN",
+     "title": "पहली तनख्वाह की कहानी",
+     "text": "मेरी पहली तनख्वाह नब्बे रुपये थी, त्रिची रेलवे कार्यालय में।\n\nमेरी माँ के लिए एक रेशमी साड़ी खरीदकर, रात की ट्रेन में पूरे रास्ते गोद में रखकर घर ले आया। पैसा बर्बाद करने के लिए उन्होंने मुझे डांटा।\n\nलेकिन जीवन समाप्त होने तक हर पोंगल पर उन्होंने वही साड़ी पहनी।",
+     "notes": [],
+     "audio": "s4-hi-IN.m4a",
+     "voice": "standard"
+    }
+   ]
+  },
+  {
+   "key": "r1",
+   "member": "you",
+   "daysAgo": 9,
+   "parent": "s3",
+   "lang": "en-IN",
+   "audio": "r1-en-IN.m4a",
+   "seconds": 8.06185941043084,
+   "transcript": "Nani, I laughed so much at Nana arriving on a tractor! Did anyone take a photo of him in that wet sehra? I want to see it when I come home.",
+   "title": "Nana Arriving on a Tractor",
+   "people": [
+    "Nani",
+    "Nana"
+   ],
+   "places": [],
+   "year": "",
+   "renditions": [
+    {
+     "lang": "hi-IN",
+     "title": "ट्रैक्टर पर नाना का आगमन",
+     "text": "नानी, नाना का ट्रैक्टर पर आना देखकर मैं बहुत हँसी!\n\nक्या किसी ने उनकी तस्वीर उस गीले सेहरे में ली?\n\nमैं घर आने पर इसे देखना चाहती हूँ।",
+     "notes": [],
+     "audio": "r1-hi-IN.m4a",
+     "voice": "standard"
+    },
+    {
+     "lang": "ta-IN",
+     "title": "டிராக்டர் வருகையும் சேத்ரா புகைப்படமும்",
+     "text": "நானி, நானா டிராக்டரில் வந்ததைப் பார்த்து நான் ரொம்ப சிரிச்சேன்!\n\nஅந்த ஈரமான சேத்ராவில் அவரை யாராவது புகைப்படம் எடுத்தாங்களா?\n\nநான் வீட்டுக்கு வந்ததும் அதைப் பார்க்கணும்.",
+     "notes": [],
+     "audio": "r1-ta-IN.m4a",
+     "voice": "standard"
+    }
+   ]
+  }
+ ]
+}
